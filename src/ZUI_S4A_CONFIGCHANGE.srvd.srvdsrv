@@ -1,0 +1,5 @@
+@EndUserText.label: 'S4A Config Change Service'
+define service ZUI_S4A_CONFIGCHANGE {
+  expose ZC_S4A_CONFIGCHANGE as ConfigChange;
+}
+

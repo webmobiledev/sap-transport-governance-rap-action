@@ -1,0 +1,40 @@
+managed implementation in class zbp_i_s4a_configchange unique;
+strict ( 2 );
+
+define behavior for ZI_S4A_CONFIGCHANGE alias ConfigChange
+persistent table zs4a_cfgchg
+lock master
+authorization master ( instance )
+etag master LastChangedAt
+{
+  create;
+  update;
+
+  field ( readonly )
+    TransportNo,
+    LastRequestTimestamp,
+    CreatedBy,
+    CreatedAt,
+    LastChangedBy,
+    LastChangedAt;
+
+  validation validate_four_eyes on save { create; update; field RequestingUser, ApproverUser; }
+
+  action requestTransport result [1] $self;
+
+  mapping for zs4a_cfgchg
+  {
+    ChangeId             = change_id;
+    ShortDescription     = short_description;
+    RequestingUser       = requesting_user;
+    ApproverUser         = approver_user;
+    RequestType          = request_type;
+    TransportNo          = transport_no;
+    PayloadHash          = payload_hash;
+    LastRequestTimestamp = last_request_ts;
+    CreatedBy            = created_by;
+    CreatedAt            = created_at;
+    LastChangedBy        = last_changed_by;
+    LastChangedAt        = last_changed_at;
+  }
+}
